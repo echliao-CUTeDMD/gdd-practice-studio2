@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GDD 遊戲企劃實戰研究室 PRO｜互動式企劃書練習網站</title>
+  <meta name="description" content="專為大一遊戲企劃課程設計的互動式 GDD 練習網站：涵蓋九大企劃章節、官方實機畫面與 YouTube 實機影片拆解、剪影／灰階測試、核心循環圖產生器、2D 關卡畫板與多格式匯出。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <!-- ==================== 頂部導覽列 ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" data-nav="home">
+        <div class="brand-mark">✏️</div>
+        <div>
+          <div class="brand-title">GDD 遊戲企劃研究室 PRO</div>
+          <div class="brand-sub">實機畫面 × 官方影片 × 互動寫作工作坊</div>
+        </div>
+      </a>
+
+      <nav class="site-nav" aria-label="主導覽列">
+        <a class="nav-link active" href="#home" data-nav="home">認識 GDD</a>
+        <a class="nav-link" href="#learn/concept" data-nav="learn">逐章學習</a>
+        <a class="nav-link" href="#workshop/concept" data-nav="workshop">我的企劃書</a>
+        <a class="nav-link" href="#review" data-nav="review">交件檢查</a>
+      </nav>
+
+      <div class="header-badge">大一入門 · 1–2 人一組</div>
+    </div>
+  </header>
+
+  <!-- ==================== 主內容殼層 ==================== -->
+  <main class="page-shell">
+
+    <!-- ===== 視圖一：認識 GDD（首頁） ===== -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">GAME DESIGN DOCUMENT LAB</span>
+          <h1 class="hero-title">從一個靈感，<br/>寫成<span class="hl">別人也能做</span>的遊戲企劃書</h1>
+          <p class="lead">
+            參考 9 大核心章節結構，融合 30+ 張官方高畫質遊戲實機畫面與可站內播放的官方實機影片，一步步練習把腦中的點子寫成程式、美術、關卡都能直接開工的專業 GDD！
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-primary" data-nav="learn">📖 開始逐章學習（含實機影片）</button>
+            <button class="btn btn-yellow" data-nav="workshop">✍️ 進入我的企劃工作坊</button>
+            <button class="btn" data-nav="review">✅ 交件檢查與匯出</button>
+          </div>
+        </div>
+
+        <div class="hero-notebook" aria-label="精選官方實機畫面預覽">
+          <div class="hero-notebook-top">
+            <span>📓 YOUR DESIGN NOTEBOOK</span>
+            <span>01 — 09 CHAPTERS</span>
+          </div>
+          <div class="hero-collage">
+            <img src="./assets/games/totk_sky.jpg" alt="王國之淚實機畫面" />
+            <div class="hero-collage-side">
+              <img src="./assets/games/hollow_knight_combat.jpg" alt="空洞騎士實機畫面" />
+              <img src="./assets/games/portal2.jpg" alt="傳送門 2 實機畫面" />
+            </div>
+          </div>
+          <div class="hero-mini-pills">
+            <span class="pill-tag">🎬 內嵌官方實機影片</span>
+            <span class="pill-tag green">🖤 剪影＆灰階實驗室</span>
+            <span class="pill-tag teal">✏️ 內建 2D 關卡畫板</span>
+            <span class="pill-tag pink">📘 Word / HTML / MD / PDF 匯出</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- GDD 是什麼？ -->
+      <div class="section-block">
+        <span class="eyebrow">WHY GDD MATTERS</span>
+        <h2 class="section-title">遊戲企劃書（GDD）不是寫作文，而是團隊的共同藍圖</h2>
+        <p class="lead">好的企劃書讓工程師知道規則怎麼寫、讓美術知道色票與剪影怎麼畫、讓測試員知道怎麼檢驗好不好玩。</p>
+        <div class="grid-3">
+          <div class="card-flat">
+            <span class="pill-tag">01 · 對齊想像</span>
+            <h3 style="margin:8px 0 6px;">把形容詞翻譯成規格</h3>
+            <p style="font-size:0.9rem;color:var(--muted);">不要只寫「手感超好、畫面很美」，學會用動詞、數值單位、條件結果與 60-30-10 色票精準表達。</p>
+          </div>
+          <div class="card-flat">
+            <span class="pill-tag green">02 · 實機對照</span>
+            <h3 style="margin:8px 0 6px;">用經典大作學設計關係</h3>
+            <p style="font-size:0.9rem;color:var(--muted);">每章精選真實官方截圖與 YouTube 實機演示影片，帶你拆解大作原則並縮小為小團隊能完成的規模。</p>
+          </div>
+          <div class="card-flat">
+            <span class="pill-tag teal">03 · 邊學邊畫</span>
+            <h3 style="margin:8px 0 6px;">瀏覽器內直接產出交件</h3>
+            <p style="font-size:0.9rem;color:var(--muted);">內建 4 節點循環圖產生器、色票規劃器與 2D 關卡畫板，自動本機儲存並一鍵匯出完整企劃書！</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 七大完整參考範例 -->
+      <div class="section-block">
+        <span class="eyebrow">7 COMPLETE EXAMPLES</span>
+        <h2 class="section-title">七套完整 9 章參考範例（原創示範 × 商業神作分析）</h2>
+        <p class="lead">包含 2 套學生規模原創示範與 5 套商業大作深度拆解（王國之淚、空洞騎士、傳送門 2、九日、死亡細胞）。每套皆完整填滿九章 27 欄位，可逐章閱讀或一鍵載入工作坊改寫！</p>
+        <div id="homeExampleGrid" class="example-grid"></div>
+      </div>
+
+      <!-- 九章導覽網格 -->
+      <div class="section-block">
+        <span class="eyebrow">9-CHAPTER ROADMAP</span>
+        <h2 class="section-title">九大章節總覽：從概念定位走到代表關卡</h2>
+        <p class="lead">點擊任一章節即可進入教學、觀看官方實機影片並完成互動理解練習。</p>
+        <div id="homeChapterGrid" class="chapter-index-grid"></div>
+      </div>
+
+      <!-- 互動動線示範 -->
+      <div class="section-block" id="homeRouteDemo"></div>
+    </section>
+
+    <!-- ===== 視圖二：逐章學習 ===== -->
+    <section id="view-learn" class="view-section">
+      <div style="margin-bottom:14px;">
+        <span class="eyebrow">LEARN THE DESIGN</span>
+        <h2 class="section-title">逐章學習 × 官方實機影音教室</h2>
+        <p class="lead" style="margin-bottom:0;">先看黃金句型與 NG／OK 改寫對照，再透過官方實機截圖與影片看懂經典大作如何落實設計。</p>
+      </div>
+
+      <div class="top-selector-bar">
+        <div class="selector-group">
+          <label for="learnExampleSelect">選擇完整參考範例（切換僅更動示範文本，不影響你的草稿）</label>
+          <select id="learnExampleSelect"></select>
+          <span id="learnExampleMeta" style="font-size:0.82rem;color:var(--muted);"></span>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <aside id="learnSidebar" class="chapter-sidebar" aria-label="章節導覽"></aside>
+        <article id="learnMain" class="card"></article>
+      </div>
+    </section>
+
+    <!-- ===== 視圖三：我的企劃書（工作坊） ===== -->
+    <section id="view-workshop" class="view-section">
+      <div style="margin-bottom:14px;">
+        <span class="eyebrow">GDD WORKSHOP</span>
+        <h2 class="section-title">我的企劃書工作坊</h2>
+        <p class="lead" style="margin-bottom:0;">所有文字、自製圖表與上傳圖片皆自動儲存在本機瀏覽器，支援隨時預覽 A4 版面與多格式匯出。</p>
+      </div>
+
+      <div class="top-selector-bar">
+        <div class="selector-group">
+          <label for="wsExampleSelect">側邊參考範例（可隨時展開參考或一鍵載入整套改寫）</label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <select id="wsExampleSelect" style="flex:1;min-width:220px;"></select>
+            <button class="btn btn-yellow" id="btnWsLoadFull">📥 載入完整示範</button>
+            <button class="btn btn-primary" id="btnWsPreviewTop">📄 預覽文件</button>
+          </div>
+          <div style="margin-top:8px;">
+            <div id="wsTopProgressText" style="font-size:0.82rem;font-weight:800;color:var(--teal);">填寫進度：0 / 27 個欄位</div>
+            <div class="prog-track" style="max-width:420px;"><div class="prog-fill" id="wsTopProgressBar" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <aside id="wsSidebar" class="chapter-sidebar" aria-label="工作坊章節導覽"></aside>
+        <article id="wsMain" class="card"></article>
+      </div>
+    </section>
+
+    <!-- ===== 視圖四：交件檢查與匯出 ===== -->
+    <section id="view-review" class="view-section">
+      <div style="margin-bottom:18px;">
+        <span class="eyebrow">REVIEW &amp; EXPORT</span>
+        <h2 class="section-title">交件自我檢查 × 同儕紙上走查與匯出</h2>
+        <p class="lead" style="margin-bottom:0;">交給老師前，先把十項專業企劃檢核打勾確認，再匯出成獨立 HTML、Markdown 或列印 PDF！</p>
+      </div>
+
+      <div class="review-grid">
+        <div>
+          <div class="card" style="margin-bottom:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+              <h3 style="font-size:1.18rem;">✅ 10 項定稿自我檢核清單</h3>
+              <span class="pill-tag green" id="reviewCheckCount">0 / 10 項已確認</span>
+            </div>
+            <div id="reviewChecklist"></div>
+          </div>
+
+          <div class="card-yellow" style="margin-bottom:20px;">
+            <h3 style="font-size:1.08rem;margin-bottom:8px;">🤝 同儕「不口頭補充」紙上走讀互評法</h3>
+            <ol style="padding-left:20px;font-size:0.9rem;line-height:1.85;">
+              <li>把預覽好的企劃書交給另一組同學，<strong>作者全程不准口頭補充解釋</strong>。</li>
+              <li>請同學先遮住片名看第 01 章，說出他想像中的玩法與兩難取捨。</li>
+              <li>請同學用手指沿著第 06 章流程與第 09 章關卡草圖，實際走完「勝利、失敗重試、中途暫停」三條路線。</li>
+              <li>凡是同學反問「那這裡按了會怎樣？」的地方，立刻回到工作坊補進第 05 章規則！</li>
+            </ol>
+          </div>
+
+          <details class="card-flat">
+            <summary style="cursor:pointer;font-weight:800;font-size:0.98rem;">🎬 教學延伸：16 款經典大作官方實機影片與資料索引（點此展開）</summary>
+            <div id="reviewMediaLibrary" style="margin-top:12px;"></div>
+          </details>
+        </div>
+
+        <aside class="card" style="position:sticky;top:84px;">
+          <span class="pill-tag">目前的文件狀態</span>
+          <h3 id="revTitle" style="font-size:1.25rem;margin:8px 0 2px;">（尚未命名遊戲企劃書）</h3>
+          <p id="revTeam" style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">組員：未填寫</p>
+
+          <div id="revPctText" style="font-size:0.82rem;font-weight:800;color:var(--teal);">0%</div>
+          <div class="prog-track" style="margin-bottom:12px;"><div class="prog-fill" id="revProgBar" style="width:0%"></div></div>
+
+          <div id="revChapterList" class="chapter-status-list"></div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
+            <button class="btn btn-primary" id="btnRevPreview">📄 預覽完整 A4 企劃書</button>
+            <button class="btn btn-yellow" id="btnExportDOCX">📘 下載 Word（.docx）</button>
+            <button class="btn btn-green" id="btnExportHTML">🌐 下載獨立 HTML 企劃書</button>
+            <button class="btn" id="btnExportMD">📝 下載 Markdown（.md）</button>
+            <button class="btn" id="btnExportPDF">🖨️ 列印／另存為 PDF</button>
+            <div class="btn-row" style="margin-top:4px;">
+              <button class="btn btn-sm" id="btnExportJSON" style="flex:1;">💾 下載 JSON 備份</button>
+              <button class="btn btn-sm" id="btnImportJSON" style="flex:1;">📂 匯入 JSON</button>
+              <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" />
+            </div>
+            <button class="btn btn-sm btn-pink" id="btnResetAll" style="margin-top:6px;">🗑 清空本機企劃與學習紀錄</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 頁尾 ==================== -->
+  <footer class="site-footer">
+    <p><strong>GDD 遊戲企劃研究室 PRO</strong> · 從一個想法，寫成別人也能理解與製作的遊戲。</p>
+    <p style="margin-top:6px;">
+      <button class="btn btn-sm" id="btnOpenStorageInfo">🔒 資料儲存與隱私說明</button>
+    </p>
+  </footer>
+
+  <!-- ==================== 彈窗：A4 企劃書預覽 ==================== -->
+  <dialog id="previewDialog" class="gdd-modal">
+    <div class="modal-head">
+      <strong>📄 A4 企劃書連續版面預覽</strong>
+      <div class="btn-row">
+        <button class="btn btn-sm btn-yellow" id="btnPreviewDocx">📘 下載 Word（.docx）</button>
+        <button class="btn btn-sm btn-green" id="btnPreviewPrint">🖨️ 列印／存成 PDF</button>
+        <button class="btn btn-sm" id="btnClosePreview">✕ 關閉</button>
+      </div>
+    </div>
+    <div class="modal-body" id="previewContent"></div>
+  </dialog>
+
+  <!-- ==================== 彈窗：載入完整示範確認 ==================== -->
+  <dialog id="loadExDialog" class="gdd-modal" style="max-width:480px;">
+    <div class="modal-head">
+      <strong>📥 載入完整示範確認</strong>
+    </div>
+    <div class="modal-body">
+      <p id="loadExDesc" style="margin-bottom:18px;font-size:0.95rem;"></p>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button class="btn btn-sm" id="btnCancelLoadEx">取消</button>
+        <button class="btn btn-sm btn-primary" id="btnConfirmLoadEx">確定載入示範</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== 彈窗：資料儲存說明 ==================== -->
+  <dialog id="storageDialog" class="gdd-modal" style="max-width:500px;">
+    <div class="modal-head">
+      <strong>🔒 本機資料儲存說明</strong>
+      <button class="btn btn-sm" id="btnCloseStorageInfo">✕</button>
+    </div>
+    <div class="modal-body" style="font-size:0.92rem;">
+      <p style="margin-bottom:10px;">本網站為純靜態網頁（適合直接部署於 <strong>GitHub Pages</strong>），不需登入帳號、也不會把你的企劃草稿上傳到任何外部伺服器。</p>
+      <p style="margin-bottom:10px;">你在「我的企劃書」輸入的 27 個欄位、圖片草圖與檢核勾選皆自動儲存於目前瀏覽器的 <code>localStorage</code>。</p>
+      <p>若要更換電腦或與組員共同編輯，請前往「交件檢查」點擊 <strong>💾 下載 JSON 備份</strong>，到另一台電腦點擊 <strong>📂 匯入 JSON</strong> 即可無縫接續！</p>
+    </div>
+  </dialog>
+
+  <!-- 列印專用區 -->
+  <div id="printArea"></div>
+
+  <!-- 提示 Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- 資料與應用程式腳本 -->
+  <script src="./data/chapters.js"></script>
+  <script src="./data/examples.js"></script>
+  <script src="./js/docx-exporter.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
