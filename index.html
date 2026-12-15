@@ -44,7 +44,7 @@
           <span class="eyebrow">GAME DESIGN DOCUMENT LAB</span>
           <h1 class="hero-title">從一個靈感，<br/>寫成<span class="hl">別人也能做</span>的遊戲企劃書</h1>
           <p class="lead">
-            參考 9 大核心章節結構，融合 30+ 張官方高畫質遊戲實機畫面與可站內播放的官方實機影片，一步步練習把腦中的點子寫成程式、美術、關卡都能直接開工的專業 GDD！
+            參考 9 大核心章節結構，融合 40+ 張官方高畫質遊戲實機畫面與可站內播放的官方實機影片（含 4 款 TGA 2026 獨立遊戲得獎與入圍案例），一步步練習把腦中的點子寫成程式、美術、關卡都能直接開工的專業 GDD！
           </p>
           <div class="btn-row">
             <button class="btn btn-primary" data-nav="learn">📖 開始逐章學習（含實機影片）</button>
@@ -69,7 +69,7 @@
             <span class="pill-tag">🎬 內嵌官方實機影片</span>
             <span class="pill-tag green">🖤 剪影＆灰階實驗室</span>
             <span class="pill-tag teal">✏️ 內建 2D 關卡畫板</span>
-            <span class="pill-tag pink">📘 Word / HTML / MD / PDF 匯出</span>
+            <span class="pill-tag pink">📘 Word（.docx）雙向上傳與匯出</span>
           </div>
         </div>
       </div>
@@ -98,11 +98,12 @@
         </div>
       </div>
 
-      <!-- 七大完整參考範例 -->
+      <!-- 十一大完整參考範例 -->
       <div class="section-block">
-        <span class="eyebrow">7 COMPLETE EXAMPLES</span>
-        <h2 class="section-title">七套完整 9 章參考範例（原創示範 × 商業神作分析）</h2>
-        <p class="lead">包含 2 套學生規模原創示範與 5 套商業大作深度拆解（王國之淚、空洞騎士、傳送門 2、九日、死亡細胞）。每套皆完整填滿九章 27 欄位，可逐章閱讀或一鍵載入工作坊改寫！</p>
+        <span class="eyebrow">11 COMPLETE EXAMPLES · NEW TGA 2026</span>
+        <h2 class="section-title">十一套完整 9 章參考範例（原創示範 × 商業神作 × TGA 2026 獨立趨勢）</h2>
+        <p class="lead">包含 2 套學生規模原創示範、5 套商業經典深度拆解，以及全新收錄 4 套 <strong>TGA 2026 獨立遊戲趨勢分析</strong>（雙獎得主《探地者米娜》《軌道雙子星 Orbitals》＋截然不同風格的《孤山獨影 Cairn》《Dressmaker》）。每套皆完整填滿九章 27 欄位，可逐章閱讀或一鍵載入工作坊改寫！</p>
+        <div id="homeExampleFilters" class="btn-row" style="margin-bottom:14px;"></div>
         <div id="homeExampleGrid" class="example-grid"></div>
       </div>
 
@@ -154,6 +155,7 @@
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <select id="wsExampleSelect" style="flex:1;min-width:220px;"></select>
             <button class="btn btn-yellow" id="btnWsLoadFull">📥 載入完整示範</button>
+            <button class="btn btn-green" id="btnWsImportWord">📤 上傳 Word（.docx）</button>
             <button class="btn btn-primary" id="btnWsPreviewTop">📄 預覽文件</button>
           </div>
           <div style="margin-top:8px;">
@@ -198,7 +200,7 @@
           </div>
 
           <details class="card-flat">
-            <summary style="cursor:pointer;font-weight:800;font-size:0.98rem;">🎬 教學延伸：16 款經典大作官方實機影片與資料索引（點此展開）</summary>
+            <summary style="cursor:pointer;font-weight:800;font-size:0.98rem;">🎬 教學延伸：20 款經典與 TGA 2026 官方實機影片與資料索引（點此展開）</summary>
             <div id="reviewMediaLibrary" style="margin-top:12px;"></div>
           </details>
         </div>
@@ -216,7 +218,8 @@
           <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
             <button class="btn btn-primary" id="btnRevPreview">📄 預覽完整 A4 企劃書</button>
             <button class="btn btn-yellow" id="btnExportDOCX">📘 下載 Word（.docx）</button>
-            <button class="btn btn-green" id="btnExportHTML">🌐 下載獨立 HTML 企劃書</button>
+            <button class="btn btn-green" id="btnReviewImportWord">📤 上傳／匯入 Word（.docx）</button>
+            <button class="btn" id="btnExportHTML">🌐 下載獨立 HTML 企劃書</button>
             <button class="btn" id="btnExportMD">📝 下載 Markdown（.md）</button>
             <button class="btn" id="btnExportPDF">🖨️ 列印／另存為 PDF</button>
             <div class="btn-row" style="margin-top:4px;">
@@ -267,6 +270,66 @@
     </div>
   </dialog>
 
+  <!-- ==================== 彈窗：上傳 Word（.docx）智慧匯入 ==================== -->
+  <dialog id="wordImportDialog" class="gdd-modal" style="max-width:720px;">
+    <div class="modal-head">
+      <strong>📤 上傳 Word（.docx）自動解析匯入工作坊</strong>
+      <button class="btn btn-sm" id="btnCloseWordImport">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:0.9rem;color:var(--muted);margin-bottom:12px;">
+        純前端離線解析，檔案<strong>不會上傳至外部伺服器</strong>。支援本網站匯出的 <code>.docx</code> 完整還原（含內嵌圖片與檢核），也支援 Microsoft Word／Google 文件另存的 <code>.docx</code> 自動辨識章節與表格！
+      </p>
+
+      <div id="wordDropZone" class="word-drop-zone" tabindex="0" role="button" aria-label="點擊或拖曳 .docx Word 檔案至此處">
+        <div style="font-size:2rem;line-height:1;margin-bottom:6px;">📘</div>
+        <div style="font-weight:800;font-size:1rem;margin-bottom:4px;">點擊選擇 Word 檔案，或直接拖曳 <code>.docx</code> 到這裡</div>
+        <div style="font-size:0.82rem;color:var(--muted);">僅支援新版 .docx 格式（若為舊版 .doc，請先在 Word 另存新檔為 .docx）</div>
+        <input type="file" id="importWordInput" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none;" />
+      </div>
+
+      <div id="wordParseStatus" style="margin-top:12px;"></div>
+
+      <div id="wordPreviewPanel" style="display:none;margin-top:14px;">
+        <div id="wordSummaryBox" class="word-summary-box"></div>
+
+        <div class="word-option-row">
+          <strong style="font-size:0.88rem;">匯入方式：</strong>
+          <label class="word-radio-label">
+            <input type="radio" name="wordImportMode" value="overwrite" checked />
+            <span>覆蓋目前工作坊草稿（推薦用於整份匯入）</span>
+          </label>
+          <label class="word-radio-label">
+            <input type="radio" name="wordImportMode" value="merge" />
+            <span>僅補填空白欄位（保留你原本已寫好的內容）</span>
+          </label>
+        </div>
+
+        <div id="wordUnmappedBox" class="card-yellow" style="display:none;margin-top:12px;padding:12px 14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <strong id="wordUnmappedTitle" style="font-size:0.88rem;"></strong>
+            <select id="wordUnmappedTarget" style="font-size:0.84rem;padding:4px 8px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;">
+              <option value="references">附在「參考來源與待確認事項」（建議）</option>
+              <option value="c01_pitch">附在「01｜一句話概念」</option>
+              <option value="skip">略過這些段落</option>
+            </select>
+          </div>
+          <div id="wordUnmappedPreview" style="font-size:0.82rem;color:var(--muted);max-height:84px;overflow:auto;white-space:pre-wrap;"></div>
+        </div>
+
+        <details open style="margin-top:12px;">
+          <summary style="cursor:pointer;font-weight:800;font-size:0.9rem;margin-bottom:8px;">📋 檢視即將匯入的欄位與圖片對應（點此展開／收合）</summary>
+          <div id="wordMappedList" class="word-mapped-list"></div>
+        </details>
+      </div>
+
+      <div class="btn-row" style="justify-content:flex-end;margin-top:16px;">
+        <button class="btn btn-sm" id="btnCancelWordImport">取消</button>
+        <button class="btn btn-sm btn-primary" id="btnConfirmWordImport" disabled>✅ 確認匯入工作坊</button>
+      </div>
+    </div>
+  </dialog>
+
   <!-- ==================== 彈窗：資料儲存說明 ==================== -->
   <dialog id="storageDialog" class="gdd-modal" style="max-width:500px;">
     <div class="modal-head">
@@ -290,6 +353,7 @@
   <script src="./data/chapters.js"></script>
   <script src="./data/examples.js"></script>
   <script src="./js/docx-exporter.js"></script>
+  <script src="./js/docx-importer.js"></script>
   <script src="./js/app.js"></script>
 </body>
 </html>

@@ -186,12 +186,46 @@
 
   // ===================== RENDER: HOME =====================
   function renderHome() {
+    const activeFilter = state.exampleFilter || 'all';
+    const filterWrap = document.getElementById('homeExampleFilters');
+    const filterDefs = [
+      { id: 'all', label: `全部範例（${EXAMPLES.length}）` },
+      { id: 'tga2026', label: `🏆 TGA 2026 獨立趨勢（${EXAMPLES.filter(e => e.kind.includes('TGA 2026')).length}）` },
+      { id: 'commercial', label: `商業經典分析（${EXAMPLES.filter(e => e.kind.includes('商業')).length}）` },
+      { id: 'original', label: `學生原創示範（${EXAMPLES.filter(e => e.kind.includes('原創')).length}）` }
+    ];
+    if (filterWrap) {
+      filterWrap.innerHTML = filterDefs.map(f => `
+        <button class="btn btn-sm ${activeFilter === f.id ? 'btn-primary' : ''}" data-ex-filter="${f.id}">${f.label}</button>
+      `).join('');
+      filterWrap.querySelectorAll('[data-ex-filter]').forEach(b => {
+        b.addEventListener('click', () => {
+          state.exampleFilter = b.dataset.exFilter;
+          renderHome();
+        });
+      });
+    }
+
+    const filteredExamples = EXAMPLES.filter(ex => {
+      if (activeFilter === 'tga2026') return ex.kind.includes('TGA 2026');
+      if (activeFilter === 'commercial') return ex.kind.includes('商業');
+      if (activeFilter === 'original') return ex.kind.includes('原創');
+      return true;
+    });
+
+    const pillClsFor = (kind) => {
+      if (kind.includes('得獎')) return '';
+      if (kind.includes('入圍')) return 'pink';
+      if (kind.includes('原創')) return 'green';
+      return 'teal';
+    };
+
     const exGrid = document.getElementById('homeExampleGrid');
-    exGrid.innerHTML = EXAMPLES.map(ex => `
+    exGrid.innerHTML = filteredExamples.map(ex => `
       <article class="example-card">
         <img src="${ex.coverImg}" alt="${esc(ex.name)} 官方實機參考畫面" loading="lazy" />
         <div class="example-card-body">
-          <span class="pill-tag ${ex.kind.includes('原創') ? 'green' : 'teal'}" style="align-self:flex-start;">${esc(ex.kind)}</span>
+          <span class="pill-tag ${pillClsFor(ex.kind)}" style="align-self:flex-start;">${esc(ex.kind)}</span>
           <h3>${esc(ex.name)}</h3>
           <p><strong>${esc(ex.genre)}</strong><br/>${esc(ex.tagline)}</p>
           <div class="btn-row" style="margin-top:auto;padding-top:8px;">
@@ -1299,6 +1333,194 @@
     };
     reader.readAsText(file);
     e.target.value = '';
+  });
+
+  // ===================== WORD (.DOCX) UPLOAD & SMART IMPORT =====================
+  let pendingWordParsed = null;
+  const wordDialog = document.getElementById('wordImportDialog');
+  const wordDropZone = document.getElementById('wordDropZone');
+  const wordFileInput = document.getElementById('importWordInput');
+  const wordParseStatus = document.getElementById('wordParseStatus');
+  const wordPreviewPanel = document.getElementById('wordPreviewPanel');
+  const wordSummaryBox = document.getElementById('wordSummaryBox');
+  const wordUnmappedBox = document.getElementById('wordUnmappedBox');
+  const wordUnmappedTitle = document.getElementById('wordUnmappedTitle');
+  const wordUnmappedPreview = document.getElementById('wordUnmappedPreview');
+  const wordUnmappedTarget = document.getElementById('wordUnmappedTarget');
+  const wordMappedList = document.getElementById('wordMappedList');
+  const btnConfirmWordImport = document.getElementById('btnConfirmWordImport');
+
+  function openWordImportModal() {
+    pendingWordParsed = null;
+    wordFileInput.value = '';
+    wordParseStatus.innerHTML = '';
+    wordPreviewPanel.style.display = 'none';
+    wordUnmappedBox.style.display = 'none';
+    btnConfirmWordImport.disabled = true;
+    const overwriteRadio = wordDialog.querySelector('input[name="wordImportMode"][value="overwrite"]');
+    if (overwriteRadio) overwriteRadio.checked = true;
+    wordDialog.showModal();
+  }
+
+  function renderWordParsedPreview(parsed) {
+    const modeTag = parsed.stats.isRoundTrip
+      ? '<span class="pill-tag green">✅ 偵測為本網站匯出檔（完整無損還原）</span>'
+      : '<span class="pill-tag teal">✨ 已自動辨識外部 Word 章節與欄位</span>';
+
+    wordParseStatus.innerHTML = `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">${modeTag}<span style="font-size:0.84rem;color:var(--muted);">檔案：${esc(parsed.fileName)}</span></div>`;
+
+    wordSummaryBox.innerHTML = `
+      <div class="word-stat-item"><div class="word-stat-label">偵測企劃標題</div><div class="word-stat-val">${esc(parsed.gameTitle || '未命名')}</div></div>
+      <div class="word-stat-item"><div class="word-stat-label">偵測組員</div><div class="word-stat-val">${esc(parsed.team || '（未填寫）')}</div></div>
+      <div class="word-stat-item"><div class="word-stat-label">對應欄位</div><div class="word-stat-val" style="color:var(--teal);">${parsed.stats.matchedFieldCount} / 27 欄</div></div>
+      <div class="word-stat-item"><div class="word-stat-label">擷取圖片 / 檢核</div><div class="word-stat-val">${parsed.stats.imageCount} 張圖 · ${parsed.stats.checkedCount} 項檢核</div></div>
+    `;
+
+    if (parsed.unmappedParagraphs.length > 0) {
+      wordUnmappedBox.style.display = 'block';
+      wordUnmappedTitle.textContent = `💡 另有 ${parsed.unmappedParagraphs.length} 段未自動歸類文字，要放到哪裡？`;
+      wordUnmappedPreview.textContent = parsed.unmappedParagraphs.join('\n');
+    } else {
+      wordUnmappedBox.style.display = 'none';
+    }
+
+    const rows = [];
+    CHAPTERS.forEach(ch => {
+      ch.fields.forEach(f => {
+        const val = (parsed.fields[f.key] || '').trim();
+        if (val) {
+          const snippet = val.length > 95 ? `${val.slice(0, 95)}…` : val;
+          rows.push(`<div class="word-mapped-row"><span class="pill-tag" style="padding:1px 7px;font-size:0.72rem;margin-right:6px;">CH ${ch.num}</span><strong>${esc(f.label)}</strong><div style="color:var(--muted);margin-top:2px;">${esc(snippet)}</div></div>`);
+        }
+      });
+      const chImgs = parsed.images[ch.id] || [];
+      if (chImgs.length > 0) {
+        rows.push(`<div class="word-mapped-row"><span class="pill-tag green" style="padding:1px 7px;font-size:0.72rem;margin-right:6px;">CH ${ch.num} 圖片</span><span>擷取 ${chImgs.length} 張圖片（${chImgs.map(im => esc(im.caption || im.name)).join('、')}）</span></div>`);
+      }
+    });
+    if ((parsed.references || '').trim()) {
+      const refSnip = parsed.references.length > 95 ? `${parsed.references.slice(0, 95)}…` : parsed.references;
+      rows.push(`<div class="word-mapped-row"><span class="pill-tag teal" style="padding:1px 7px;font-size:0.72rem;margin-right:6px;">參考來源</span><div style="color:var(--muted);margin-top:2px;">${esc(refSnip)}</div></div>`);
+    }
+
+    wordMappedList.innerHTML = rows.length > 0
+      ? rows.join('')
+      : '<div style="font-size:0.86rem;color:var(--muted);padding:6px;">尚未比對到標準章節標題；確認匯入時可將上方未歸類文字一併帶入工作坊再分段整理！</div>';
+
+    wordPreviewPanel.style.display = 'block';
+    btnConfirmWordImport.disabled = false;
+  }
+
+  async function handleWordFileSelection(file) {
+    if (!file) return;
+    if (/\.doc$/i.test(file.name)) {
+      pendingWordParsed = null;
+      wordPreviewPanel.style.display = 'none';
+      btnConfirmWordImport.disabled = true;
+      wordParseStatus.innerHTML = '<div class="card-yellow" style="padding:10px 12px;font-size:0.86rem;">⚠️ 偵測到舊版 <code>.doc</code> 二進位格式，請先用 Microsoft Word 或 Google 文件開啟後「另存為 <strong>.docx</strong>」再上傳！</div>';
+      return;
+    }
+    if (!window.GDDDocxImporter) {
+      wordParseStatus.innerHTML = '<div style="color:#9c3828;font-weight:700;">❌ Word 解析模組未載入</div>';
+      return;
+    }
+
+    wordParseStatus.innerHTML = '<div style="font-size:0.88rem;color:var(--teal);font-weight:700;">⏳ 正在瀏覽器內解析 Word（.docx）文字、表格與圖片…</div>';
+    btnConfirmWordImport.disabled = true;
+    try {
+      const parsed = await window.GDDDocxImporter.parseDocxFile(file, CHAPTERS, CHECKLIST);
+      pendingWordParsed = parsed;
+      renderWordParsedPreview(parsed);
+    } catch (err) {
+      console.error(err);
+      pendingWordParsed = null;
+      wordPreviewPanel.style.display = 'none';
+      wordParseStatus.innerHTML = `<div style="background:#edc6b9;border:1.5px solid #9c3828;border-radius:10px;padding:10px 12px;font-size:0.86rem;color:#233c39;">❌ 解析失敗：${esc(err.message || '請確認為標準 .docx Word 檔案')}</div>`;
+    }
+  }
+
+  document.getElementById('btnWsImportWord').addEventListener('click', openWordImportModal);
+  document.getElementById('btnReviewImportWord').addEventListener('click', openWordImportModal);
+  document.getElementById('btnCloseWordImport').addEventListener('click', () => wordDialog.close());
+  document.getElementById('btnCancelWordImport').addEventListener('click', () => wordDialog.close());
+
+  wordDropZone.addEventListener('click', () => wordFileInput.click());
+  wordDropZone.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wordFileInput.click(); }
+  });
+  wordDropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    wordDropZone.classList.add('dragover');
+  });
+  wordDropZone.addEventListener('dragleave', () => wordDropZone.classList.remove('dragover'));
+  wordDropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    wordDropZone.classList.remove('dragover');
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) handleWordFileSelection(file);
+  });
+  wordFileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) handleWordFileSelection(file);
+    e.target.value = '';
+  });
+
+  btnConfirmWordImport.addEventListener('click', () => {
+    if (!pendingWordParsed) return;
+    const p = pendingWordParsed;
+    const modeEl = wordDialog.querySelector('input[name="wordImportMode"]:checked');
+    const mode = modeEl ? modeEl.value : 'overwrite';
+    const unmappedDest = wordUnmappedTarget.value || 'references';
+    const unmappedText = p.unmappedParagraphs.join('\n').trim();
+
+    if (mode === 'overwrite') {
+      const fresh = defaultDraft();
+      // Preserve learning progress & quiz records
+      fresh.learned = state.draft.learned || [];
+      fresh.quizAnswered = state.draft.quizAnswered || {};
+      fresh.gameTitle = p.gameTitle || '';
+      fresh.team = p.team || '';
+      fresh.fields = Object.assign({}, p.fields);
+      fresh.references = p.references || '';
+      fresh.images = JSON.parse(JSON.stringify(p.images || {}));
+      fresh.checked = [...(p.checked || [])];
+      state.draft = fresh;
+    } else {
+      if (!state.draft.gameTitle.trim() && p.gameTitle) state.draft.gameTitle = p.gameTitle;
+      if (!state.draft.team.trim() && p.team) state.draft.team = p.team;
+      Object.entries(p.fields).forEach(([k, v]) => {
+        if (!(state.draft.fields[k] || '').trim() && v && v.trim()) {
+          state.draft.fields[k] = v;
+        }
+      });
+      if (!state.draft.references.trim() && p.references) state.draft.references = p.references;
+      Object.entries(p.images || {}).forEach(([chId, imgs]) => {
+        if (!state.draft.images[chId]) state.draft.images[chId] = [];
+        imgs.forEach(im => {
+          if (state.draft.images[chId].length < 4) state.draft.images[chId].push(im);
+        });
+      });
+      const chkSet = new Set([...(state.draft.checked || []), ...(p.checked || [])]);
+      state.draft.checked = [...chkSet];
+    }
+
+    if (unmappedText && unmappedDest !== 'skip') {
+      if (unmappedDest === 'references') {
+        state.draft.references = state.draft.references
+          ? `${state.draft.references}\n\n【Word 未歸類文字】\n${unmappedText}`
+          : unmappedText;
+      } else if (unmappedDest === 'c01_pitch') {
+        state.draft.fields.c01_pitch = state.draft.fields.c01_pitch
+          ? `${state.draft.fields.c01_pitch}\n${unmappedText}`
+          : unmappedText;
+      }
+    }
+
+    saveDraft();
+    wordDialog.close();
+    const firstPopulatedCh = CHAPTERS.find(c => c.fields.some(f => (state.draft.fields[f.key] || '').trim()));
+    navigate('workshop', (firstPopulatedCh && firstPopulatedCh.id) || 'concept');
+    showToast(`📘 已匯入 Word《${state.draft.gameTitle || '企劃書'}》（對應 ${p.stats.matchedFieldCount} 欄位、${p.stats.imageCount} 張圖）！`);
   });
 
   document.getElementById('btnResetAll').addEventListener('click', () => {

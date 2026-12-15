@@ -41,6 +41,15 @@ window.GDD_CHAPTERS = [
         videoTitle: 'Official Minecraft Trailer',
         analysis: '全遊戲概念用四個動詞就能講完：採集方塊 → 合成工具 → 建造避難所 → 抵禦夜晚，透過生存／創造雙模式承接不同玩家。',
         watchTip: '觀察影片如何用「白晝自由蓋房子 vs. 夜晚怪物襲來」的鮮明反差，在 30 秒內交代核心取捨！'
+      },
+      {
+        game: '孤山獨影 Cairn（TGA 2026 最佳獨立入圍）',
+        tag: '把「1 個動詞」做成整款遊戲的銳利高概念',
+        img: './assets/games/cairn.jpg',
+        videoId: '6Ejphz8fY0A',
+        videoTitle: 'Cairn - Launch Trailer',
+        analysis: '別的動作遊戲按住前進就自動爬牆，《Cairn》卻徹底拿掉戰鬥，把「逐一擺放四肢抓點、打岩釘與高海拔生存」做成極度鮮明的 5 秒高概念！',
+        watchTip: '看預告片如何零戰鬥卻令人手心冒汗：當核心動詞夠深，不需要塞滿 10 種雜亂系統就能震撼評審！'
       }
     ],
     quiz: {
@@ -98,6 +107,15 @@ window.GDD_CHAPTERS = [
         videoTitle: 'Mario Kart 8 Deluxe Overview Trailer',
         analysis: '為了讓新手與老手同場都能開心尖叫，特別設計「輔助轉向防掉崖」與「依落後距離發放強力逆轉道具」。',
         watchTip: '注意實機介紹中「智慧駕駛」與「落後抽藍龜／無敵星」如何直接回應派對同樂目標受眾！'
+      },
+      {
+        game: 'Dressmaker（TGA 2026 最佳新晉入圍）',
+        tag: '零壓力 Cozy 職人手作受眾精準對齊',
+        img: './assets/games/dressmaker.jpg',
+        videoId: 'YZKhzajdu58',
+        videoTitle: 'Dressmaker - Launch Trailer',
+        analysis: '鎖定熱愛服裝美學與放鬆手作的 Cozy 玩家，刻意拿掉倒數計時與破產懲罰，把資源全放在擬真打版剪裁手感、溫馨對話與攝影棚曬圖分享！',
+        watchTip: '對照《轉角早餐店》與《Dressmaker》：同樣是單店經營，不同目標玩家如何決定「要不要倒數計時」？'
       }
     ],
     quiz: {
@@ -212,6 +230,15 @@ window.GDD_CHAPTERS = [
         videoTitle: 'Nine Sols 九日 - Official Launch Trailer',
         analysis: '台灣赤燭打造的高張力 2D 動作閉環：唯有迎面格擋敵招才能積蓄「氣」，再衝刺貼上道教符咒一次性引爆內傷，讓防禦與爆發完美合一！',
         watchTip: '看預告片中白光格擋、紅光「無量反擊」與貼符瞬間停幀引爆的爽快回饋節奏！'
+      },
+      {
+        game: '🥇 探地者米娜 Mina the Hollower（TGA 2026 最佳獨立得獎）',
+        tag: '單一「鑽地」核心動詞貫穿閃避、越坑與突襲',
+        img: './assets/games/mina.jpg',
+        videoId: '_Fx0aJCRRpE',
+        videoTitle: 'Mina the Hollower Announcement Trailer',
+        analysis: '2026 TGA 最佳獨立得主把「鑽地（Hollowing）」做成萬能核心動詞：地底高速潛行躲彈幕、破土瞬間飛躍深淵、順手挖出寶藏，一套動作撐起全作！',
+        watchTip: '看預告片中米娜如何在泥土與石磚之間切換鑽地破土，把 8-bit 復古動作玩出超現代流暢感！'
       }
     ],
     quiz: {
@@ -424,6 +451,15 @@ window.GDD_CHAPTERS = [
         videoTitle: 'Hi-Fi Rush - Reveal Trailer',
         analysis: '把整座工廠的燈光、管線與小貓光圈做成同步打節拍的環境 UI，玩家完全不必低頭盯節拍條，看著戰鬥畫面就踩準拍子！',
         watchTip: '觀察影片中路燈、管線和角色步伐如何全跟著鼓點律動——美術直接成為核心玩法介面！'
+      },
+      {
+        game: '🥇 軌道雙子星 Orbitals（TGA 2026 最佳新晉得獎）',
+        tag: '80s 懷舊動畫賽璐璐 × 雙主角互補色彩辨識',
+        img: './assets/games/orbitals.jpg',
+        videoId: 'M0tO8Nml-do',
+        videoTitle: 'Orbitals | Gameplay Reveal Trailer',
+        analysis: '2026 TGA 最佳新晉得主以 1980 年代日本太空 OVA 動畫風格在遊戲海 0.5 秒出圈，更用「暖橘抓鉤 vs. 亮青光束」讓雙人分割螢幕永不搞混！',
+        watchTip: '觀察預告片裡的賽璐璐手繪陰影與高飽和太空藍背景：小團隊選對鮮明風格遠勝硬拚 3A 寫實！'
       }
     ],
     quiz: {
@@ -523,5 +559,9 @@ window.GDD_MEDIA_LIBRARY = [
   { game: '泰坦降臨 2〈因果報應〉', focus: '單一時空切換機制四段起承轉合封神', yt: 'https://www.youtube.com/watch?v=90eFsDRxdS8', official: 'https://store.steampowered.com/app/1237970/' },
   { game: '風之旅人 Journey', focus: '零文字遠景聖山引導 × 60-30-10 色溫弧線', yt: 'https://www.youtube.com/watch?v=mU3nNT4rcFg', official: 'https://store.steampowered.com/app/638230/' },
   { game: '九日 Nine Sols', focus: '道龐克世界觀 × 精準格擋積氣貼符引爆微循環', yt: 'https://www.youtube.com/watch?v=evsOg5A2DtQ', official: 'https://store.steampowered.com/app/1809540/' },
-  { game: '死亡細胞 Dead Cells', focus: 'Roguevania 極致手感 × 過渡房雙層成長流程', yt: 'https://www.youtube.com/watch?v=gX4cGcwmdsY', official: 'https://store.steampowered.com/app/588650/' }
+  { game: '死亡細胞 Dead Cells', focus: 'Roguevania 極致手感 × 過渡房雙層成長流程', yt: 'https://www.youtube.com/watch?v=gX4cGcwmdsY', official: 'https://store.steampowered.com/app/588650/' },
+  { game: '🥇 探地者米娜 Mina the Hollower（TGA 2026 最佳獨立得獎）', focus: 'GBC 8-bit 減法美學 × 單一「鑽地」核心動詞做深', yt: 'https://www.youtube.com/watch?v=_Fx0aJCRRpE', official: 'https://store.steampowered.com/app/1875580/' },
+  { game: '🥇 軌道雙子星 Orbitals（TGA 2026 最佳新晉得獎）', focus: '80s 懷舊日本動畫 × 強制雙人非對稱工具與 GameShare', yt: 'https://www.youtube.com/watch?v=M0tO8Nml-do', official: 'https://www.nintendo.com/' },
+  { game: '孤山獨影 Cairn（TGA 2026 最佳獨立入圍）', focus: '零戰鬥寫實四肢攀岩生存模擬 × 歐漫手繪零 UI 讀壁', yt: 'https://www.youtube.com/watch?v=6Ejphz8fY0A', official: 'https://store.steampowered.com/app/1588550/' },
+  { game: 'Dressmaker（TGA 2026 最佳新晉入圍）', focus: '零壓力療癒維多利亞裁縫打版模擬 × 單店四視角省工結構', yt: 'https://www.youtube.com/watch?v=YZKhzajdu58', official: 'https://store.steampowered.com/app/4019220/' }
 ];
